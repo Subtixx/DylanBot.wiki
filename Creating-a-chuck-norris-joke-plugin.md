@@ -35,6 +35,7 @@ We first need to register our command. So in the Load routine we'll add a call t
 When we look at the RegisterGlobalCommand method we see that the first parameter is the command, and the second the method that should get executed. Since the RegisterGlobalCommand is handling the prefix we do not need to add the ! part.
 
 **Note: Adding multiple commands with the same function is called aliasing, and can be added as the third parameter!**
+
 **Note: It is not possible to create multiple methods with the same command handler.**
 
 ```csharp
