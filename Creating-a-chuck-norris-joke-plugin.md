@@ -30,7 +30,7 @@ public class ChuckNorrisDatabasePlugin : Plugin
 This plugin will use the "The Internet Chuck Norris Database" to get jokes and sends it to Twitch through Chat messages.
 
 # A command
-We first need to register our command. So in the Load routine we'll add a call to ChatBot.CommandController.RegisterGlobalCommand. We want that our method gets run when we type in chat !chuck.
+We first need to register our command. So in the Load routine we'll add a call to PluginSystem.Commands.RegisterGlobalCommand. We want that our method gets run when we type in chat !chuck.
 
 When we look at the RegisterGlobalCommand method we see that the first parameter is the command, and the second the method that should get executed. Since the RegisterGlobalCommand is handling the prefix we do not need to add the ! part.
 
@@ -38,17 +38,17 @@ When we look at the RegisterGlobalCommand method we see that the first parameter
 **Note: It is not possible to create multiple methods with the same command handler.**
 
 ```csharp
-ChatBot.CommandController.RegisterGlobalCommand("chuck", OnJokeCommand);
+PluginSystem.Commands.RegisterGlobalCommand("chuck", OnJokeCommand);
 ```
 
 In our Unload method we then need to unregister the command:
 ```csharp
-ChatBot.CommandController.UnregisterGlobalCommand("chuck");
+PluginSystem.Commands.UnregisterGlobalCommand("chuck");
 ```
 
 And then create our method:
 ```csharp
-private bool OnJokeCommand(OnChatCommandReceivedArgs onChatCommandReceivedArgs)
+private bool OnJokeCommand(OnChatCommandReceivedArgs args)
 {
     return false;
 }
@@ -86,11 +86,11 @@ using (WebClient web = new WebClient())
     var result = JsonConvert.DeserializeObject<JokeResult>(web.DownloadString("http://api.icndb.com/jokes/random"));
     if (result != null && result.Type == "success")
     {
-        ChatBot.Client.SendMessage(result.Value.Joke);
+        PluginSystem.SendChatMessage(result.Value.Joke);
     }
     else
     {
-        ChatBot.Client.SendMessage("I was unable to find any jokes :/");
+        PluginSystem.SendChatMessage("I was unable to find any jokes :/");
     }
 }
 ```
