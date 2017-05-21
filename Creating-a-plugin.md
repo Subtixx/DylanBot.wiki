@@ -94,3 +94,8 @@ using (WebClient web = new WebClient())
     }
 }
 ```
+
+When we have done everything correctly the bot should load up and it should say that our plugin was loaded.
+
+When we now type in chat !joke it should sent a random joke.
+![](http://i.imgur.com/1fS09WA.png)
